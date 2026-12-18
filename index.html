@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIF Central | Djurgården Fotboll</title>
+
+<style>
+:root {
+  --navy: #071629;
+  --blue: #102b4c;
+  --red: #d7193f;
+  --white: #ffffff;
+  --muted: #9eacbd;
+  --background: #f2f4f7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: #172335;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 22px 18px 0;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #ed294d;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  gap: 23px;
+  overflow-x: auto;
+  max-width: 1050px;
+  margin: 24px auto 0;
+  border-bottom: 1px solid #26384d;
+}
+
+nav a {
+  color: #dce5ef;
+  text-decoration: none;
+  padding: 0 0 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+nav a:first-child {
+  border-bottom: 3px solid var(--red);
+  color: white;
+  font-weight: bold;
+}
+
+main {
+  max-width: 1050px;
+  margin: 25px auto;
+  padding: 0 16px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+}
+
+.section-heading small {
+  color: #718096;
+}
+
+.intro {
+  background: linear-gradient(120deg, #102b4c, #071629);
+  color: white;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 28px;
+}
+
+.intro-label {
+  color: #ff526d;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.intro h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.intro p {
+  color: #c1ccda;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 14px;
+  margin-bottom: 10px;
+}
+
+.filter {
+  border: 1px solid #d5dce5;
+  background: white;
+  color: #435168;
+  border-radius: 20px;
+  padding: 9px 15px;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.filter.active {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.news-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.news-card {
+  background: white;
+  border-radius: 10px;
+  padding: 19px;
+  border: 1px solid #e4e8ee;
+}
+
+.source {
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--red);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 11px;
+}
+
+.news-card h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  margin-bottom: 9px;
+}
+
+.news-card p {
+  color: #697789;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.news-date {
+  color: #9aa5b3;
+  font-size: 11px;
+  margin-top: 14px;
+}
+
+.empty {
+  display: none;
+  padding: 25px;
+  text-align: center;
+  color: #697789;
+  background: white;
+  border-radius: 10px;
+}
+
+.lower-section {
+  margin-top: 32px;
+}
+
+.info-card {
+  background: white;
+  border: 1px solid #e4e8ee;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 12px;
+}
+
+.info-card p {
+  color: #697789;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+
+footer {
+  margin-top: 40px;
+  background: var(--navy);
+  color: #9eacbd;
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .news-list {
+    grid-template-columns: 1fr;
+  }
+
+  .intro h1 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="topline">
+    <div>
+      <div class="logo">DIF <span>CENTRAL</span></div>
+      <div class="tagline">ALLT OM DJURGÅRDENS HERRLAG</div>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#nyheter">Nyheter</a>
+    <a href="#matcher">Matcher</a>
+    <a href="#tabell">Tabell</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="intro">
+    <div class="intro-label">EN SAMLINGSPLATS FÖR DJURGÅRDARE</div>
+    <h1>Allt om DIF. På ett ställe.</h1>
+    <p>Nyheter, rapportering och information om Djurgårdens IF:s herrlag. Samlat från relevanta källor.</p>
+  </section>
+
+  <section id="nyheter">
+    <div class="section-heading">
+      <h2>Senaste nytt</h2>
+      <small>Herrarnas A-lag</small>
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-source="alla">Alla</button>
+      <button class="filter" data-source="dif.se">DIF.se</button>
+      <button class="filter" data-source="expressen">Expressen</button>
+      <button class="filter" data-source="sportbladet">Sportbladet</button>
+      <button class="filter" data-source="fotbollskanalen">Fotbollskanalen</button>
+    </div>
+
+    <div class="news-list" id="newsList">
+
+      <article class="news-card" data-source="dif.se">
+        <div class="source">DIF.se</div>
+        <h3>Officiella nyheter från Djurgården</h3>
+        <p>Här kommer nyheter och information direkt från Djurgårdens officiella webbplats.</p>
+        <div class="news-date">Exempel – inväntar nyhetsflöde</div>
+      </article>
+
+      <article class="news-card" data-source="expressen">
+        <div class="source">Expressen</div>
+        <h3>Sportnyheter om Djurgården</h3>
+        <p>Här samlar vi relevant rapportering från Expressens fotbollsredaktion.</p>
+        <div class="news-date">Exempel – inväntar nyhetsflöde</div>
+      </article>
+
+      <article class="news-card" data-source="sportbladet">
+        <div class="source">Sportbladet</div>
+        <h3>Senaste rapporteringen från Sportbladet</h3>
+        <p>Artiklar och rapportering som berör Djurgårdens herrlag.</p>
+        <div class="news-date">Exempel – inväntar nyhetsflöde</div>
+      </article>
+
+      <article class="news-card" data-source="fotbollskanalen">
+        <div class="source">Fotbollskanalen</div>
+        <h3>Fotbollsnyheter och analyser</h3>
+        <p>Relevant bevakning av Djurgården från Fotbollskanalen.</p>
+        <div class="news-date">Exempel – inväntar nyhetsflöde</div>
+      </article>
+
+    </div>
+
+    <div class="empty" id="emptyMessage">
+      Inga exempelartiklar från den här källan ännu.
+    </div>
+  </section>
+
+  <section class="lower-section" id="matcher">
+    <div class="section-heading">
+      <h2>Matcher</h2>
+    </div>
+    <div class="info-card">
+      <strong>Kommande matcher och resultat</strong>
+      <p>Här kommer Djurgårdens matcher, spelschema och slutresultat att visas.</p>
+    </div>
+  </section>
+
+  <section class="lower-section" id="tabell">
+    <div class="section-heading">
+      <h2>Allsvenskan</h2>
+    </div>
+    <div class="info-card">
+      <strong>Tabell och DIF:s placering</strong>
+      <p>Här kommer den aktuella Allsvenska tabellen att visas.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  DIF CENTRAL · En samlingsplats för Djurgårdens supportrar
+</footer>
+
+<script>
+const filters = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll(".news-card");
+const emptyMessage = document.getElementById("emptyMessage");
+
+filters.forEach(button => {
+  button.addEventListener("click", () => {
+    filters.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    const selected = button.dataset.source;
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const show = selected === "alla" || card.dataset.source === selected;
+      card.style.display = show ? "block" : "none";
+      if (show) visibleCount++;
+    });
+
+    emptyMessage.style.display = visibleCount === 0 ? "block" : "none";
+  });
+});
+</script>
+
+</body>
+</html>
