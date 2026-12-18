@@ -11,8 +11,6 @@
   --navy: #071629;
   --blue: #102b4c;
   --red: #d7193f;
-  --white: #ffffff;
-  --muted: #9eacbd;
   --background: #f2f4f7;
 }
 
@@ -35,9 +33,6 @@ header {
 }
 
 .topline {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   max-width: 1050px;
   margin: auto;
 }
@@ -53,7 +48,7 @@ header {
 }
 
 .tagline {
-  color: var(--muted);
+  color: #9eacbd;
   font-size: 11px;
   margin-top: 5px;
   letter-spacing: 1px;
@@ -71,7 +66,7 @@ nav {
 nav a {
   color: #dce5ef;
   text-decoration: none;
-  padding: 0 0 14px;
+  padding-bottom: 14px;
   font-size: 13px;
   white-space: nowrap;
 }
@@ -86,21 +81,6 @@ main {
   max-width: 1050px;
   margin: 25px auto;
   padding: 0 16px;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.section-heading h2 {
-  font-size: 21px;
-}
-
-.section-heading small {
-  color: #718096;
 }
 
 .intro {
@@ -130,12 +110,33 @@ main {
   line-height: 1.5;
 }
 
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+}
+
+#refresh {
+  border: none;
+  border-radius: 20px;
+  background: var(--navy);
+  color: white;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
 .filters {
   display: flex;
   gap: 8px;
   overflow-x: auto;
   padding-bottom: 14px;
-  margin-bottom: 10px;
 }
 
 .filter {
@@ -195,6 +196,25 @@ main {
   margin-top: 14px;
 }
 
+.news-card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.news-card a:hover h3 {
+  color: var(--red);
+}
+
+.status {
+  background: white;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 14px;
+  color: #697789;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .empty {
   display: none;
   padding: 25px;
@@ -248,10 +268,8 @@ footer {
 
 <header>
   <div class="topline">
-    <div>
-      <div class="logo">DIF <span>CENTRAL</span></div>
-      <div class="tagline">ALLT OM DJURGÅRDENS HERRLAG</div>
-    </div>
+    <div class="logo">DIF <span>CENTRAL</span></div>
+    <div class="tagline">ALLT OM DJURGÅRDENS HERRLAG</div>
   </div>
 
   <nav>
@@ -270,54 +288,28 @@ footer {
   </section>
 
   <section id="nyheter">
+
     <div class="section-heading">
       <h2>Senaste nytt</h2>
-      <small>Herrarnas A-lag</small>
+      <button id="refresh">Uppdatera ↻</button>
     </div>
 
     <div class="filters">
       <button class="filter active" data-source="alla">Alla</button>
-      <button class="filter" data-source="dif.se">DIF.se</button>
-      <button class="filter" data-source="expressen">Expressen</button>
-      <button class="filter" data-source="sportbladet">Sportbladet</button>
-      <button class="filter" data-source="fotbollskanalen">Fotbollskanalen</button>
+      <button class="filter" data-source="Expressen">Expressen</button>
+      <button class="filter" data-source="Sportbladet">Sportbladet</button>
     </div>
 
-    <div class="news-list" id="newsList">
-
-      <article class="news-card" data-source="dif.se">
-        <div class="source">DIF.se</div>
-        <h3>Officiella nyheter från Djurgården</h3>
-        <p>Här kommer nyheter och information direkt från Djurgårdens officiella webbplats.</p>
-        <div class="news-date">Exempel – inväntar nyhetsflöde</div>
-      </article>
-
-      <article class="news-card" data-source="expressen">
-        <div class="source">Expressen</div>
-        <h3>Sportnyheter om Djurgården</h3>
-        <p>Här samlar vi relevant rapportering från Expressens fotbollsredaktion.</p>
-        <div class="news-date">Exempel – inväntar nyhetsflöde</div>
-      </article>
-
-      <article class="news-card" data-source="sportbladet">
-        <div class="source">Sportbladet</div>
-        <h3>Senaste rapporteringen från Sportbladet</h3>
-        <p>Artiklar och rapportering som berör Djurgårdens herrlag.</p>
-        <div class="news-date">Exempel – inväntar nyhetsflöde</div>
-      </article>
-
-      <article class="news-card" data-source="fotbollskanalen">
-        <div class="source">Fotbollskanalen</div>
-        <h3>Fotbollsnyheter och analyser</h3>
-        <p>Relevant bevakning av Djurgården från Fotbollskanalen.</p>
-        <div class="news-date">Exempel – inväntar nyhetsflöde</div>
-      </article>
-
+    <div id="status" class="status">
+      Hämtar senaste nyheterna...
     </div>
+
+    <div class="news-list" id="newsList"></div>
 
     <div class="empty" id="emptyMessage">
-      Inga exempelartiklar från den här källan ännu.
+      Inga relevanta artiklar hittades från den här källan.
     </div>
+
   </section>
 
   <section class="lower-section" id="matcher">
@@ -347,27 +339,214 @@ footer {
 </footer>
 
 <script>
-const filters = document.querySelectorAll(".filter");
-const cards = document.querySelectorAll(".news-card");
+const feeds = [
+  {
+    name: "Expressen",
+    url: "https://feeds.expressen.se/fotboll/"
+  },
+  {
+    name: "Sportbladet",
+    url: "https://rss.aftonbladet.se/rss2/small/pages/sections/sportbladet/fotboll/"
+  }
+];
+
+const proxy = "https://proxy.cors.dev/";
+
+const keywords = [
+  "djurgården",
+  "djurgard",
+  "dif",
+  "blåränderna",
+  "blårandiga",
+  "djurgårdens"
+];
+
+let allArticles = [];
+let selectedSource = "alla";
+
+const newsList = document.getElementById("newsList");
+const statusBox = document.getElementById("status");
 const emptyMessage = document.getElementById("emptyMessage");
 
-filters.forEach(button => {
+function isRelevant(article) {
+  const text = (
+    article.title + " " + article.description
+  ).toLowerCase();
+
+  return keywords.some(keyword => text.includes(keyword));
+}
+
+function cleanText(text) {
+  const temp = document.createElement("div");
+  temp.innerHTML = text || "";
+  return temp.textContent.trim();
+}
+
+function formatDate(dateString) {
+  const date = new Date(dateString);
+
+  if (isNaN(date.getTime())) {
+    return "";
+  }
+
+  return date.toLocaleDateString("sv-SE", {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  });
+}
+
+async function fetchFeed(feed) {
+  const response = await fetch(
+    proxy + feed.url,
+    { cache: "no-store" }
+  );
+
+  if (!response.ok) {
+    throw new Error("HTTP " + response.status);
+  }
+
+  const xmlText = await response.text();
+  const xml = new DOMParser().parseFromString(
+    xmlText,
+    "text/xml"
+  );
+
+  if (xml.querySelector("parsererror")) {
+    throw new Error("Kunde inte läsa RSS");
+  }
+
+  const items = Array.from(xml.querySelectorAll("item"));
+
+  return items.map(item => ({
+    source: feed.name,
+    title: cleanText(item.querySelector("title")?.textContent),
+    description: cleanText(
+      item.querySelector("description")?.textContent
+    ),
+    link: item.querySelector("link")?.textContent?.trim() || "",
+    date: item.querySelector("pubDate")?.textContent || ""
+  }));
+}
+
+function renderNews() {
+  newsList.innerHTML = "";
+
+  const filtered = allArticles.filter(article =>
+    selectedSource === "alla" ||
+    article.source === selectedSource
+  );
+
+  emptyMessage.style.display =
+    filtered.length === 0 ? "block" : "none";
+
+  filtered.forEach(article => {
+    const card = document.createElement("article");
+    card.className = "news-card";
+
+    const source = document.createElement("div");
+    source.className = "source";
+    source.textContent = article.source;
+
+    const link = document.createElement("a");
+    link.href = article.link;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const title = document.createElement("h3");
+    title.textContent = article.title;
+    link.appendChild(title);
+
+    const description = document.createElement("p");
+    description.textContent =
+      article.description.slice(0, 250) +
+      (article.description.length > 250 ? "..." : "");
+
+    const date = document.createElement("div");
+    date.className = "news-date";
+    date.textContent = formatDate(article.date);
+
+    card.append(source, link, description, date);
+    newsList.appendChild(card);
+  });
+}
+
+async function loadNews() {
+  statusBox.style.display = "block";
+  statusBox.textContent = "Hämtar nyheter från Expressen och Sportbladet...";
+  newsList.innerHTML = "";
+  emptyMessage.style.display = "none";
+
+  const results = await Promise.allSettled(
+    feeds.map(fetchFeed)
+  );
+
+  allArticles = [];
+  const errors = [];
+
+  results.forEach((result, index) => {
+    if (result.status === "fulfilled") {
+      allArticles.push(...result.value);
+    } else {
+      errors.push(feeds[index].name);
+    }
+  });
+
+  allArticles = allArticles
+    .filter(article => article.title && article.link)
+    .filter(isRelevant);
+
+  const seen = new Set();
+
+  allArticles = allArticles.filter(article => {
+    const key = article.link;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+
+  allArticles.sort((a, b) =>
+    new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+
+  renderNews();
+
+  if (errors.length === feeds.length) {
+    statusBox.textContent =
+      "Kunde inte hämta nyheter just nu. Prova att uppdatera senare.";
+  } else if (errors.length > 0) {
+    statusBox.textContent =
+      "Vissa nyhetskällor kunde inte hämtas: " +
+      errors.join(", ") + ".";
+  } else {
+    statusBox.textContent =
+      "Visar " + allArticles.length +
+      " relevanta artiklar. Senast uppdaterat: " +
+      new Date().toLocaleTimeString("sv-SE", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+  }
+}
+
+document.querySelectorAll(".filter").forEach(button => {
   button.addEventListener("click", () => {
-    filters.forEach(item => item.classList.remove("active"));
+    document.querySelectorAll(".filter").forEach(item =>
+      item.classList.remove("active")
+    );
+
     button.classList.add("active");
-
-    const selected = button.dataset.source;
-    let visibleCount = 0;
-
-    cards.forEach(card => {
-      const show = selected === "alla" || card.dataset.source === selected;
-      card.style.display = show ? "block" : "none";
-      if (show) visibleCount++;
-    });
-
-    emptyMessage.style.display = visibleCount === 0 ? "block" : "none";
+    selectedSource = button.dataset.source;
+    renderNews();
   });
 });
+
+document.getElementById("refresh").addEventListener(
+  "click",
+  loadNews
+);
+
+loadNews();
 </script>
 
 </body>
